@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0f">
+  <title>Бункер 3.0 — экран игрока</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div id="toasts"></div>
+
+  <!-- Экран входа: игроком считается только тот, кто отправил запрос на вход. -->
+  <div id="screen-join" class="join-screen">
+    <div class="join-card">
+      <section class="join-hero">
+        <div class="join-hero__kicker"><span>☢</span> Настольная игра · 3-е издание · онлайн</div>
+        <div class="join-hero__logo">
+          <div class="join-hero__mark" aria-hidden="true">☢</div>
+          <h1 class="join-hero__title">Бункер <span>3.0</span></h1>
+        </div>
+        <p class="join-hero__lead">
+          На Земле катастрофа. Попасть в бункер смогут не все — только половина игроков.
+          Раскрывайте карты, блефуйте, аргументируйте и голосуйте, чтобы оказаться среди тех,
+          кто переживёт самый опасный период.
+        </p>
+        <div class="join-hero__features">
+          <span class="badge badge--yellow">4–16 игроков</span>
+          <span class="badge">5 раундов</span>
+          <span class="badge">6 карт персонажа + особое условие</span>
+          <span class="badge">локальная сеть</span>
+        </div>
+        <ul class="join-hero__steps">
+          <li><b>01</b><span>Введите имя и войдите — только так вы становитесь игроком.</span></li>
+          <li><b>02</b><span>Получите тайные карты: профессия, биология, здоровье, хобби, багаж, факты и особое условие.</span></li>
+          <li><b>03</b><span>В свой ход открывайте карты и убеждайте остальных, что вы нужны бункеру.</span></li>
+          <li><b>04</b><span>Голосуйте за изгнание. После 5 раундов выжившие попадут в бункер.</span></li>
+        </ul>
+      </section>
+
+      <section class="join-form">
+        <div>
+          <div class="join-form__kicker">Вход в игру</div>
+          <h2 class="join-form__title">Занять место у бункера</h2>
+        </div>
+        <p class="join-form__lead">
+          Открывайте эту страницу на телефоне или компьютере в той же локальной сети, что и сервер.
+          Ведущий запускает игру со своего устройства.
+        </p>
+        <form id="join-form" novalidate>
+          <label class="field-label" for="join-name">Ваше имя</label>
+          <input class="input" id="join-name" name="name" type="text" maxlength="24" autocomplete="off"
+                 autocapitalize="words" placeholder="Например, Аня" aria-describedby="join-error">
+          <div class="join-form__error" id="join-error" role="alert"></div>
+          <button class="btn btn--primary btn--lg btn--block" id="join-btn" type="submit">Войти в игру →</button>
+        </form>
+        <div class="join-preview" id="join-preview">Загрузка данных лобби…</div>
+        <div class="join-form__note">
+          Если вы уже входили с этого браузера, игра продолжится автоматически. Чтобы стать игроком,
+          нужно именно войти в игру — просто открытая страница или просмотр не считаются участием.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="screen-loading" class="simple-screen hidden">
+    <div class="lobby-wrap">
+      <div class="panel panel--yellow" style="text-align:center;padding:40px 20px">
+        <div class="brand" style="justify-content:center;margin-bottom:16px"><span class="brand__mark">☢</span><span class="brand__text">Бункер <b>3.0</b></span></div>
+        <h2 style="font-size:22px;margin-bottom:8px">Подключаемся к бункеру…</h2>
+        <p class="muted">Загружаем вашу руку и состояние игры.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-lobby" class="hidden"></div>
+  <div id="screen-game" class="hidden"></div>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/player.js"></script>
+</body>
+</html>

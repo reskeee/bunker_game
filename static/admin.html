@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c0f">
+  <title>Бункер 3.0 — пульт ведущего</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body class="admin-body">
+  <div id="toasts"></div>
+
+  <header class="admin-top">
+    <div class="admin-top__inner">
+      <a class="brand brand--sm" href="/admin" aria-label="Бункер 3.0 — пульт ведущего">
+        <span class="brand__mark" aria-hidden="true">☢</span>
+        <span><span class="brand__text">Бункер <b>3.0</b></span><span class="brand__sub">Пульт ведущего</span></span>
+      </a>
+      <span class="badge badge--yellow">Админ-панель</span>
+      <span class="admin-top__live"><span class="dot" id="admin-conn-dot"></span><span id="admin-conn-text">Подключение…</span></span>
+      <div class="lan-box" title="Ссылка для игроков в локальной сети">
+        <span class="lan-box__label">Игрокам</span>
+        <span class="lan-box__url" id="lan-url">определяем адрес…</span>
+        <button type="button" class="btn btn--xs btn--primary" id="copy-lan-btn">Копировать</button>
+      </div>
+      <span class="game-top__spacer"></span>
+      <span id="top-status" class="row"></span>
+      <span class="badge badge--outline" title="Панель доступна только с устройства, на котором запущен сервер">Только это устройство</span>
+    </div>
+  </header>
+
+  <main id="admin-root" class="admin-main">
+    <div class="panel"><div class="empty-state">Загрузка пульта ведущего…</div></div>
+  </main>
+
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>
